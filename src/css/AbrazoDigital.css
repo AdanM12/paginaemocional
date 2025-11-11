@@ -1,0 +1,144 @@
+/* Diseño para los mensajes de usuario e IA */
+.mensaje {
+  max-width: 75%;
+  padding: 0.8rem 1.2rem;
+  border-radius: 15px;
+  position: relative;
+  word-wrap: break-word;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.mensaje-usuario {
+  background-color: #cfe8fc;
+  border-top-right-radius: 0;
+}
+
+.mensaje-ia {
+  background-color: #e0f7fa;
+  border-top-left-radius: 0;
+}
+
+.mensaje p {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.hora {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.chat-messages {
+  background-color: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Animación suave para los mensajes */
+.mensaje {
+  animation: aparecer 0.3s ease-in;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Botón de enviar */
+.button-image:hover {
+  transform: scale(1.1);
+  transition: 0.2s ease;
+}
+
+.chat-box {
+    background-color: white;
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+}
+
+.mensaje {
+    padding: 10px 14px;
+    border-radius: 14px;
+    max-width: 75%;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+}
+
+.mensaje-ia {
+    background-color: var(--azul-suave);
+    color: #0d3b66;
+    border-bottom-left-radius: 0;
+}
+
+.mensaje-usuario {
+    background-color: var(--verde-menta);
+    color: #0b3d2e;
+    border-bottom-right-radius: 0;
+}
+
+.hora {
+    font-size: 0.75rem;
+    color: #555;
+}
+
+.input-area {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--blanco-humo);
+    border: 1px solid #e0e0e0;
+}
+
+.input-area input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.mensaje {
+    animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-box {
+        font-size: 0.95rem;
+    }
+
+    .mensaje {
+        font-size: 0.9rem;
+    }
+}
+.tema-select {
+    background-color: var(--blanco-humo);
+    border: 2px solid var(--azul-suave);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--gris-oscuro);
+    transition: 0.3s ease;
+}
+
+.tema-select:focus {
+    border-color: var(--verde-menta);
+    box-shadow: 0 0 0 0.2rem rgba(184, 224, 194, 0.5);
+}
+
+.tema-select:hover {
+    background-color: #f9fafb;
+}

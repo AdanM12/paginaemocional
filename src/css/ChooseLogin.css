@@ -1,0 +1,27 @@
+.button-image{
+    width: 2rem;
+}
+
+@media (min-width: 700px) {
+    .choose-login-container {
+        width: 50% !important;
+    }
+}
+.choose-login-container {
+    background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+}
+
+.card {
+    background-color: #fff;
+    border: none;
+}
+
+button.btn-primary {
+    background-color: #6c63ff;
+    border: none;
+    transition: 0.3s;
+}
+
+button.btn-primary:hover {
+    background-color: #5a54d1;
+}
