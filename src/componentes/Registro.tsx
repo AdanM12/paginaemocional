@@ -5,40 +5,47 @@ import axios from "axios";
 function Registro() {
   const navigate = useNavigate();
   const [nombre, setNombre] = useState("");
+  const [apellido, setApellido] = useState("");
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
 
   const handleRegister = async () => {
-    if (!nombre || !correo || !password) {
+    if (!nombre || !apellido || !correo || !password) {
       alert("Por favor, completa todos los campos.");
     } else {
       try {
-       
-        const response = await axios.post('http://localhost:5000/register', { nombre, correo, password });
 
-        if (response.data.message === 'Usuario registrado correctamente') {
-          alert("Registro exitoso");
-          navigate("/");  
+        const response = await axios.post('https://br5fghajvl.execute-api.us-east-2.amazonaws.com/auth/sign-up', { Nombre: nombre, Correo: correo, Contrasena: password, Apellido: apellido });
+
+        if (response.data.message === 'Correo de confirmación enviado correctamente') {
+          alert("Correo de confirmación enviado correctamente. Por favor, revisa tu bandeja SPAM.");
+          window.close();
+          navigate("/");
         }
       } catch (error) {
-        console.error("Error registrando el usuario", error);
-        alert("Hubo un error al registrar al usuario");
+        if (axios.isAxiosError(error)) {
+          console.error("Error registrando el usuario", error.response?.data?.error);
+          alert(error?.response?.data);
+        } else {
+          console.error("Error registrando el usuario", error);
+        }
       }
     }
   };
 
   return (
     <div className="d-flex flex-column justify-content-center align-items-center vh-100" style={{ backgroundColor: "#E8F6F5", fontFamily: "'Poppins', sans-serif" }}>
-      <div className="text-center mb-4">
-        <img src="https://duffthepsych.com/wp-content/uploads/2023/05/478Breathe500x500c129revised.gif" alt="relajación" style={{ width: 120, borderRadius: 8 }} />
-      </div>
       <div className="p-4 rounded shadow-sm bg-white" style={{ width: "100%", maxWidth: 480 }}>
         <h3 className="text-center" style={{ color: "#3A7D7D", fontWeight: 700 }}>Registro</h3>
         <p className="text-center text-muted">Completa el siguiente formulario para crear tu cuenta.</p>
 
         <div className="text-start mb-3">
-          <label className="form-label">Nombre completo</label>
-          <input type="text" className="form-control" placeholder="Tu nombre completo" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+          <label className="form-label">Nombre</label>
+          <input type="text" className="form-control" placeholder="Tu nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} />
+        </div>
+        <div className="text-start mb-3">
+          <label className="form-label">Apellido</label>
+          <input type="text" className="form-control" placeholder="Tus apellidos" value={apellido} onChange={(e) => setApellido(e.target.value)} />
         </div>
         <div className="text-start mb-3">
           <label className="form-label">Correo electrónico</label>

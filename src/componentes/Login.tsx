@@ -1,20 +1,22 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { useUserData } from "./UserStore";
 
 function Login() {
   const navigate = useNavigate();
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
+  const { setEmail, setName } = useUserData();
 
   const handleLogin = async () => {
     if (correo && password) {
       try {
-       
-        const response = await axios.post('http://localhost:5000/login', { correo, password });
+        const response = await axios.post('https://br5fghajvl.execute-api.us-east-2.amazonaws.com/auth/login', { Correo:correo, Contrasena:password });
 
         if (response.data.message === 'Inicio de sesión exitoso') {
-        
+          setEmail(correo);
+          setName(response.data.user.Nombre);
           navigate('/abrazo-digital');
         } else {
           alert('Credenciales incorrectas');
@@ -29,13 +31,16 @@ function Login() {
   };
 
   const handleBack = () => {
-    navigate("/");  // Redirige al componente ChooseLogin.tsx
+    navigate("/"); 
+  };
+
+  const handleForgotPassword = () => {
+    navigate("/recuperar-contrasena");  
   };
 
   return (
-    <div className="container d-flex flex-column align-items-center justify-content-center vh-100" style={{ background: "linear-gradient(135deg, #e3f9f6, #d6e9f7)" }}>
+    <div className="d-flex flex-column align-items-center justify-content-center vh-100" style={{ background: "linear-gradient(135deg, #e3f9f6, #d6e9f7)" }}>
       <div className="card shadow-lg border-0 p-4 text-center" style={{ borderRadius: "20px", backgroundColor: "white", maxWidth: "420px", width: "100%" }}>
-        <img src="https://i.pinimg.com/originals/b0/79/55/b0795500cc9dfde95ce02cf0cf71e1e8.gif" alt="Abrazo digital" className="mx-auto mb-3 rounded-circle" style={{ width: "100px", height: "100px", objectFit: "cover" }} />
         <h3 className="mb-3 text-primary fw-bold">💙 Bienvenido(a) a Abrazo Digital</h3>
         <p className="text-muted mb-4">Un espacio donde puedes encontrar apoyo, escucha y serenidad. Inicia sesión para comenzar este viaje emocional 🌷.</p>
 
@@ -53,7 +58,11 @@ function Login() {
           <button className="btn btn-success mb-3" onClick={handleLogin} style={{ borderRadius: "25px", backgroundColor: "#7ed6c8", border: "none", fontWeight: "600" }}>Iniciar sesión 💫</button>
           <button className="btn btn-outline-primary" onClick={handleBack} style={{ borderRadius: "25px", fontWeight: "600" }}>Volver</button>
         </div>
+
         <p className="mt-4 text-muted" style={{ fontSize: "0.9rem" }}>Recuerda: pedir ayuda también es una forma de valentía 💛</p>
+        
+       
+        <p className="mt-2 text-primary" style={{ cursor: "pointer", fontSize: "0.9rem" }} onClick={handleForgotPassword}>¿Olvidaste la contraseña?</p>
       </div>
     </div>
   );

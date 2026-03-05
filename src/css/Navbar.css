@@ -2,4 +2,15 @@
     width: 9rem;
 }
 
+@media (max-width: 768px) {
+  .contenedor {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .contenedor {
+    grid-template-columns: 1fr;
+  }
+}
 

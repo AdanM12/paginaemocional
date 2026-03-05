@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 
 function ChooseLogin() {
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   return (
     <div
@@ -26,32 +26,28 @@ function ChooseLogin() {
           <button
             className="btn"
             style={{ backgroundColor: "#4DA8A5", color: "#fff", fontWeight: 700 }}
-            onClick={() => navigate("/login")}  
+            onClick={() => navigate("/login")}
           >
             Iniciar sesión 🍃
           </button>
 
           <button
             className="btn btn-outline-secondary"
-            onClick={() => navigate("/registrarse")}  // Redirige al formulario de registro
+            onClick={() => navigate("/registrarse")}  
           >
             Registrarse ✨
           </button>
 
           <button
             className="btn btn-outline-primary mt-3"
-            onClick={() => navigate("/abrazo-digital")}  // Redirige al chat como invitado
+            onClick={() => navigate("/abrazo-digital")} 
           >
             Entrar como invitado
           </button>
+
         </div>
 
         <div className="mt-4 text-center">
-          <img
-            src="https://duffthepsych.com/wp-content/uploads/2023/05/478Breathe500x500c129revised.gif"
-            alt="respirar"
-            style={{ width: 120, borderRadius: 8 }}
-          />
           <p className="mt-2 text-muted" style={{ fontSize: 14 }}>
             Respira con calma. Si te sientes abrumado, prueba un ejercicio de respiración por 2 minutos.
           </p>
